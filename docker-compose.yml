@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  activemq:
+    image: apache/activemq-classic:5.18.6
+    container_name: s2f-activemq
+    restart: unless-stopped
+    ports:
+      # Port OpenWire JMS pour les connexions LAN (Clients et Serveur)
+      - "61616:61616"
+      # Console web d'administration ActiveMQ (identifiants par défaut: admin / admin)
+      - "8161:8161"
+    environment:
+      - ACTIVEMQ_OPTS_MEMORY=-Xms256M -Xmx512M
+    volumes:
+      # Persistance KahaDB : garantit la persistance des Queues même après redémarrage du broker
+      - activemq-data:/opt/apache-activemq/data
+
+volumes:
+  activemq-data:
+    driver: local
+

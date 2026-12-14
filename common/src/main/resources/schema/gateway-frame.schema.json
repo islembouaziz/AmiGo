@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Stranger2Friend gateway WebSocket frame",
+  "type": "object",
+  "required": ["type", "payload", "ts"],
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": ["presence.count", "presence.update", "match.found", "chat.message",
+        "chat.typing", "score.update", "friend.request", "friend.accepted",
+        "friend.message", "peer.left", "session.pending", "video.signal", "error",
+        "chat.send", "notif.ack"]
+    },
+    "payload": {"type": "object"},
+    "ts": {"type": "integer", "minimum": 0}
+  },
+  "additionalProperties": false
+}

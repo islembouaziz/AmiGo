@@ -1,0 +1,10 @@
+**/node_modules/
+**/target/
+**/dist/
+**/*.class
+frontend/.env
+frontend/.env.local
+.verification/
+*.log
+
+.idea/
